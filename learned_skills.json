@@ -1,0 +1,332 @@
+{
+  "machine learning engineer": {
+    "canonical": "Machine Learning Engineer",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "machine learning engineer"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "deploy machine learning": {
+    "canonical": "Deploy Machine Learning",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "deploy machine learning"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "build end-to-end data pipelines": {
+    "canonical": "Build end-to-end data pipelines",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "build end-to-end data pipelines"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "feature engineering workflows": {
+    "canonical": "Feature Engineering Workflows",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "feature engineering workflows"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "work with python": {
+    "canonical": "Work with Python",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "work with python"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "scalability": {
+    "canonical": "Scalability",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "scalability"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "monitoring": {
+    "canonical": "Monitoring",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "monitoring"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "strong experience in python": {
+    "canonical": "Strong experience in Python",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "strong experience in python"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "hands-on experience with pytorch": {
+    "canonical": "Hands-on experience with PyTorch",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "hands-on experience with pytorch"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "familiarity with git": {
+    "canonical": "Familiarity with Git",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "familiarity with git"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "cloud deployment concepts": {
+    "canonical": "Cloud Deployment Concepts",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "cloud deployment concepts"
+    ],
+    "source": "hybrid_extractor",
+    "count": 10,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "deploying": {
+    "canonical": "Deploying",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "deploying"
+    ],
+    "source": "hybrid_extractor",
+    "count": 6,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "developed nlp text classification": {
+    "canonical": "Developed NLP text classification",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "developed nlp text classification"
+    ],
+    "source": "hybrid_extractor",
+    "count": 6,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "predictive models using python": {
+    "canonical": "predictive models using Python",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "predictive models using python"
+    ],
+    "source": "hybrid_extractor",
+    "count": 6,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "scikit": {
+    "canonical": "Scikit",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "scikit"
+    ],
+    "source": "hybrid_extractor",
+    "count": 6,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "built automated data pipelines": {
+    "canonical": "Built automated data pipelines",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "built automated data pipelines"
+    ],
+    "source": "hybrid_extractor",
+    "count": 6,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "text analytics": {
+    "canonical": "Text Analytics",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "text analytics"
+    ],
+    "source": "hybrid_extractor",
+    "count": 1,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "statistical modeling": {
+    "canonical": "Statistical Modeling",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "statistical modeling"
+    ],
+    "source": "hybrid_extractor",
+    "count": 1,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "feature creation": {
+    "canonical": "Feature Creation",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "feature creation"
+    ],
+    "source": "hybrid_extractor",
+    "count": 1,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "built neural network prototypes": {
+    "canonical": "Built neural network prototypes",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "built neural network prototypes"
+    ],
+    "source": "hybrid_extractor",
+    "count": 1,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "processed unstructured text data": {
+    "canonical": "Processed unstructured text data",
+    "status": "Dynamic",
+    "domain": "IT & Software Engineering",
+    "aliases": [
+      "processed unstructured text data"
+    ],
+    "source": "hybrid_extractor",
+    "count": 1,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "general ledger management": {
+    "canonical": "General Ledger Management",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "general ledger management"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "internal auditing": {
+    "canonical": "Internal Auditing",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "internal auditing"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "sap erp": {
+    "canonical": "SAP ERP",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "sap erp"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "prepared monthly balance sheets": {
+    "canonical": "Prepared monthly balance sheets",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "prepared monthly balance sheets"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "income statements": {
+    "canonical": "Income Statements",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "income statements"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "cash flow reports": {
+    "canonical": "Cash Flow Reports",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "cash flow reports"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "managed annual tax filings": {
+    "canonical": "Managed annual tax filings",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "managed annual tax filings"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "external audit coordination": {
+    "canonical": "External Audit Coordination",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "external audit coordination"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  },
+  "monitored departmental budgets": {
+    "canonical": "Monitored departmental budgets",
+    "status": "Dynamic",
+    "domain": "Accounting & Finance",
+    "aliases": [
+      "monitored departmental budgets"
+    ],
+    "source": "hybrid_extractor",
+    "count": 3,
+    "reason": "Contextually valid dynamic skill candidate"
+  }
+}
