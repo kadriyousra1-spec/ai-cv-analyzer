@@ -52,8 +52,6 @@ def _render_single_cv_analysis(
     cv_name: str,
     cv_text: str,
     job_text: str,
-    strong_th: float,
-    partial_th: float,
     key_suffix: str,
 ) -> None:
     """Run full analysis pipeline and render all UI sections for a single CV."""
@@ -67,8 +65,6 @@ def _render_single_cv_analysis(
         classification = classify_skills(
             job_skills=skills_data["job_skills"],  # type: ignore[arg-type]
             cv_skills=skills_data["cv_skills"],  # type: ignore[arg-type]
-            strong_threshold=strong_th,
-            partial_threshold=partial_th,
             required_skills=skills_data.get("required_skills"),  # type: ignore[arg-type]
             preferred_skills=skills_data.get("preferred_skills"),  # type: ignore[arg-type]
             job_text=job_text,
@@ -200,25 +196,6 @@ def main() -> None:
             "Supports single CV analysis or multi-CV comparison tabs (e.g., CV1.pdf, CV2.pdf, CV3.pdf)."
         )
 
-    with st.expander("⚙️ Semantic Classification Thresholds (Optional)"):
-        c_th1, c_th2 = st.columns(2)
-        with c_th1:
-            strong_th = st.slider(
-                "Strong Match Threshold",
-                min_value=0.55,
-                max_value=0.90,
-                value=0.72,
-                step=0.01,
-            )
-        with c_th2:
-            partial_th = st.slider(
-                "Partial Match Threshold",
-                min_value=0.25,
-                max_value=0.65,
-                value=0.45,
-                step=0.01,
-            )
-
     st.markdown("<div style='height: 0.35rem;'></div>", unsafe_allow_html=True)
     analyze_clicked = st.button(
         "🚀 Analyze & Compare CVs",
@@ -259,8 +236,6 @@ def main() -> None:
             cv_name=cv_name,
             cv_text=cv_text,
             job_text=job_text,
-            strong_th=strong_th,
-            partial_th=partial_th,
             key_suffix="single_0",
         )
     else:
@@ -274,8 +249,6 @@ def main() -> None:
                     cv_name=cv_name,
                     cv_text=cv_text,
                     job_text=job_text,
-                    strong_th=strong_th,
-                    partial_th=partial_th,
                     key_suffix=f"tab_{idx}",
                 )
 
