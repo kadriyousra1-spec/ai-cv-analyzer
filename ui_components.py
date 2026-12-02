@@ -904,13 +904,12 @@ def render_extracted_skills_and_context(
 
 
 def render_classification_results(classification: Dict[str, object]) -> None:
-    """Render Strong, Partial, and Missing skills with reasoning and detailed matching table."""
+    """Render Strong, Partial, and Missing skills."""
     st.subheader("🏷️ Job Skill Classification (Strong / Partial / Missing)")
 
     strong: List[str] = classification.get("strong", [])  # type: ignore[assignment]
     partial: List[str] = classification.get("partial", [])  # type: ignore[assignment]
     missing: List[str] = classification.get("missing", [])  # type: ignore[assignment]
-    details: List[Dict[str, object]] = classification.get("details", [])  # type: ignore[assignment]
 
     col_s, col_p, col_m = st.columns(3)
 
@@ -943,22 +942,6 @@ def render_classification_results(classification: Dict[str, object]) -> None:
         else:
             st.caption("No missing skills identified.")
         st.markdown("</div>", unsafe_allow_html=True)
-
-    if details:
-        st.markdown("#### 📋 Detailed Skill Matching & Classification Reasoning")
-        df = pd.DataFrame(details)
-        rename_map = {
-            "job_skill": "Job Skill",
-            "priority": "Priority",
-            "category": "Category",
-            "match_type": "Match Type",
-            "matched_cv_skill": "Best CV Match",
-            "semantic_score": "Score",
-            "reason": "Classification Reason",
-        }
-        existing_cols = [c for c in rename_map if c in df.columns]
-        df = df[existing_cols].rename(columns=rename_map)
-        st.dataframe(df, use_container_width=True, hide_index=True)
 
 
 def build_improvement_tips(
