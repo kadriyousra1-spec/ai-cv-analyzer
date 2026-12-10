@@ -58,10 +58,8 @@ def _ai_header_media_html() -> str:
         '<stop offset="100%" stop-color="#38BDF8"/>'
         "</linearGradient>"
         "</defs>"
-        # Ambient grid & glow rings
         '<circle cx="114" cy="51" r="32" fill="url(#neonBridge)" fill-opacity="0.11"/>'
         '<circle cx="114" cy="51" r="23" stroke="url(#aiCoreGrad)" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.7"/>'
-        # CV / Resume document card on the left
         '<rect x="16" y="15" width="48" height="72" rx="8" fill="url(#cvDocGrad)" stroke="#38BDF8" stroke-width="1.6"/>'
         '<circle cx="29" cy="28" r="5.5" fill="rgba(56,189,248,0.22)" stroke="#7DD3FC" stroke-width="1.4"/>'
         '<line x1="38" y1="26" x2="56" y2="26" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round"/>'
@@ -71,14 +69,12 @@ def _ai_header_media_html() -> str:
         '<rect x="23" y="61" width="16" height="7" rx="3.5" fill="rgba(52,211,153,0.2)" stroke="#34D399" stroke-width="1.1"/>'
         '<rect x="42" y="61" width="14" height="7" rx="3.5" fill="rgba(192,132,252,0.2)" stroke="#C084FC" stroke-width="1.1"/>'
         '<line x1="23" y1="76" x2="46" y2="76" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>'
-        # Matching & vector connection paths
         '<path d="M64 34C76 34 80 41 91 41" stroke="url(#neonBridge)" stroke-width="2" stroke-linecap="round"/>'
         '<path d="M64 51C77 51 79 51 91 51" stroke="url(#neonBridge)" stroke-width="2" stroke-linecap="round"/>'
         '<path d="M64 66C76 66 80 61 91 61" stroke="url(#neonBridge)" stroke-width="2" stroke-linecap="round"/>'
         '<circle cx="77" cy="37" r="2.2" fill="#38BDF8"/>'
         '<circle cx="79" cy="51" r="2.4" fill="#A855F7"/>'
         '<circle cx="77" cy="63" r="2.2" fill="#34D399"/>'
-        # Neural / Semantic Intelligence hub on the right
         '<polygon points="114,31 131,41 131,61 114,71 97,61 97,41" fill="rgba(15,23,42,0.88)" stroke="url(#aiCoreGrad)" stroke-width="1.7"/>'
         '<circle cx="114" cy="51" r="6.5" fill="rgba(56,189,248,0.25)" stroke="#F8FAFC" stroke-width="1.5"/>'
         '<circle cx="114" cy="51" r="2.6" fill="#38BDF8"/>'
@@ -508,25 +504,6 @@ def render_header() -> None:
     st.markdown(hero_html, unsafe_allow_html=True)
 
 
-def compute_overall_match_score(
-    tfidf_score: float,
-    transformer_score: float,
-    coverage_score: float,
-) -> float:
-    """
-    Compute a balanced summary reference index combining:
-    - 45% Skill Coverage Score
-    - 35% Sentence Transformers Semantic Similarity
-    - 20% TF-IDF Lexical Similarity
-    """
-    overall = (
-        0.45 * float(coverage_score)
-        + 0.35 * float(transformer_score)
-        + 0.20 * float(tfidf_score)
-    )
-    return max(0.0, min(1.0, round(overall, 4)))
-
-
 def render_core_metrics(
     tfidf_score: float,
     transformer_score: float,
@@ -950,155 +927,76 @@ def build_improvement_tips(
     tfidf_score: float,
     transformer_score: float,
 ) -> Dict[str, List[str]]:
-    """
-    Generate personalized, grounded CV improvement tips without inventing any
-    skills, experiences, or certifications for the candidate.
-    """
-    strong: List[str] = classification.get("strong", [])  # type: ignore[assignment]
+    """Generate concise CV improvement tips with clear difference between weak and strong CVs."""
     partial: List[str] = classification.get("partial", [])  # type: ignore[assignment]
     missing: List[str] = classification.get("missing", [])  # type: ignore[assignment]
-    details: List[Dict[str, object]] = classification.get("details", [])  # type: ignore[assignment]
-    job_domain: str = str(skills_data.get("job_domain", "General / Multi-Domain"))
 
-    missing_tips: List[str] = []
-    if missing:
-        for skill in missing[:6]:
-            missing_tips.append(
-                f"**{skill}:** Listed in the job description without clear evidence in your CV. "
-                f"If you plan to target roles requiring {skill}, build hands-on practice or coursework "
-                f"in {skill} and document genuine work or academic tasks once completed."
-            )
-        if len(missing) > 6:
-            missing_tips.append(
-                f"Additional {len(missing) - 6} unmatched job skills were identified; prioritize those "
-                f"marked as Required before optional items."
-            )
-    else:
-        missing_tips.append(
-            "All extracted job description skills have at least partial or strong coverage in your CV."
-        )
-
-    partial_tips: List[str] = []
-    if partial:
-        partial_lookup = {
-            str(d.get("job_skill")): d for d in details if d.get("category") == "Partial"
+    if not missing and not partial:
+        return {
+            "CV Alignment": [
+                "Your CV aligns very well with the job description."
+            ]
         }
-        for skill in partial[:5]:
-            info = partial_lookup.get(skill, {})
-            best_cv = info.get("matched_cv_skill", "related skills")
-            partial_tips.append(
-                f"**{skill}:** Currently aligned partially with '{best_cv}'. If you have real experience "
-                f"directly involving {skill}, state the exact tool/method and context clearly rather than "
-                f"relying only on broader terms."
-            )
-    else:
-        partial_tips.append(
-            "No partial-only skills require clarification; review your Strong skills to ensure measurable impact."
-        )
 
-    content_tips: List[str] = [
-        "Use concrete action verbs (e.g., designed, implemented, analyzed, coordinated, improved) "
-        "paired with clear scope and measurable outcomes where genuinely achieved.",
-        "Align key terminology in your experience and project bullets with accurate domain phrasing "
-        "when it truthfully reflects the work you performed.",
-    ]
-    if tfidf_score < 0.25 and transformer_score >= 0.45:
-        content_tips.append(
-            "Your semantic alignment is noticeably higher than your lexical (TF-IDF) score—ensure "
-            "key domain nouns and tools you genuinely used are explicitly named in your bullets."
-        )
+    is_weak_cv = len(missing) >= 4
+    tips: Dict[str, List[str]] = {}
 
-    domain_guidance: Dict[str, str] = {
-        "IT & Software Engineering": "Consider relevant technical documentation, code repositories, testing practices, or cloud/deployment fundamentals aligned with your actual experience.",
-        "Accounting & Finance": "Highlight exact accounting standards, reporting cycles, reconciliation workflows, or ERP/spreadsheet tools you have genuinely used.",
-        "Oil & Gas Engineering": "Emphasize safety/HSE awareness, technical standards, field/simulation tools, and operational workflows relevant to your background.",
-        "Healthcare & Medicine": "Focus on clinical/care protocols, documentation accuracy, regulatory/safety standards, and verified credentials.",
-        "Marketing": "Highlight campaign objectives, channel mix, analytics/reporting methods, and audience/content outcomes you actually delivered.",
-        "Human Resources": "Clarify recruitment stages, HRIS/reporting workflows, policy adherence, and employee lifecycle support experience.",
-    }
-    prof_tips: List[str] = [
-        domain_guidance.get(
-            job_domain,
-            f"Review industry-standard tools, workflows, and recognized certifications in {job_domain} "
-            f"that match your background and career goals.",
-        ),
-        "Never add skills, tools, projects, or certifications to your CV that you have not genuinely practiced or earned.",
-    ]
-
-    writing_tips: List[str] = [
-        "Keep section headings clean and standard (Summary, Experience, Education, Skills, Certifications) "
-        "so both human recruiters and automated parsers read your CV reliably.",
-        "Group skills logically (e.g., by domain, tools, or competencies) and keep bullet points concise and scannable.",
-    ]
-
-    action_plan: List[str] = []
-    step = 1
     if missing:
-        action_plan.append(
-            f"**Step {step} (High Priority):** Address top missing job skills ({', '.join(missing[:3])}) "
-            f"through genuine study/practice or clarify if any are already part of your background."
-        )
-        step += 1
-    if partial:
-        action_plan.append(
-            f"**Step {step} (Medium Priority):** Strengthen evidence and specificity for partial skills "
-            f"({', '.join(partial[:3])}) with accurate project or role context."
-        )
-        step += 1
-    if strong:
-        action_plan.append(
-            f"**Step {step} (Refinement):** Showcase your strongest verified matches ({', '.join(strong[:3])}) "
-            f"prominently with clear, honest impact statements."
-        )
-        step += 1
-    action_plan.append(
-        f"**Step {step} (Final Polish):** Proofread formatting, consistency, and accuracy before submitting."
-    )
+        if is_weak_cv:
+            top_missing = ", ".join(missing[:5])
+            tips["Missing Skills (Learn & Add)"] = [
+                f"Several key skills are missing ({len(missing)} total). Focus on learning or adding these first: {top_missing}.",
+                "Build small practical projects or coursework to support these missing skills before applying.",
+            ]
+        else:
+            top_missing = ", ".join(missing[:2])
+            tips["Missing Skills (Learn & Add)"] = [
+                f"Only a few skills are missing ({len(missing)}): {top_missing}. Learn or add them if you already have them."
+            ]
 
-    return {
-        "A. Missing Skills Recommendations": missing_tips,
-        "B. Partial Skills Improvement": partial_tips,
-        "C. CV Content Improvement": content_tips,
-        "D. Professional Recommendations": prof_tips,
-        "E. CV Writing Tips": writing_tips,
-        "F. Action Plan": action_plan,
-    }
+    if partial:
+        if is_weak_cv:
+            top_partial = ", ".join(partial[:3])
+            tips["Partial Skills (Clarify & Develop)"] = [
+                f"Clarify and develop these partial skills in your projects and experience: {top_partial}.",
+                "Connect them directly to the job description terms so their relevance is clear.",
+            ]
+        else:
+            top_partial = ", ".join(partial[:2])
+            tips["Partial Skills (Clarify & Develop)"] = [
+                f"Briefly clarify and strengthen these partial skills: {top_partial}."
+            ]
+
+    return tips
 
 
 def render_improvement_tips(tips_sections: Dict[str, List[str]]) -> None:
-    """Render the personalized 'How to Improve Your CV' section in styled SaaS cards."""
+    """Render the concise 'How to Improve Your CV' section."""
     st.subheader("💡 How to Improve Your CV")
-    st.caption(
-        "Personalized recommendations grounded in your actual analysis results—without fabricating "
-        "skills, experience, or credentials."
-    )
 
     keys = list(tips_sections.keys())
-    for idx in range(0, len(keys), 2):
-        cols = st.columns(2)
-        for col_idx in range(2):
-            if idx + col_idx >= len(keys):
-                continue
-            section_title = keys[idx + col_idx]
-            items = tips_sections[section_title]
-            with cols[col_idx]:
-                bullets_html = "".join(f"<li>{b}</li>" for b in items)
-                tip_card_html = (
-                    '<div class="tip-card">'
-                    f"<h4>{section_title}</h4>"
-                    '<ul style="margin: 0; padding-left: 1.15rem; color: #E2E8F0; line-height: 1.55;">'
-                    f"{bullets_html}"
-                    "</ul>"
-                    "</div>"
-                )
-                st.markdown(tip_card_html, unsafe_allow_html=True)
+    cols = st.columns(len(keys)) if len(keys) <= 2 else st.columns(2)
+
+    for idx, section_title in enumerate(keys):
+        items = tips_sections[section_title]
+        target_col = cols[idx % len(cols)]
+        with target_col:
+            bullets_html = "".join(f"<li>{b}</li>" for b in items)
+            st.markdown(
+                f'<div class="tip-card">'
+                f"<h4>{section_title}</h4>"
+                f'<ul style="margin: 0; padding-left: 1.15rem; color: #E2E8F0; line-height: 1.55;">'
+                f"{bullets_html}"
+                f"</ul>"
+                f"</div>",
+                unsafe_allow_html=True,
+            )
 
 
 def generate_pdf_report(
     cv_name: str,
     job_domain: str,
     cv_domain: str,
-    overall_score: float,
     tfidf_score: float,
     transformer_score: float,
     coverage_score: float,
@@ -1156,7 +1054,6 @@ def generate_pdf_report(
     add_body_line(f"1. TF-IDF Similarity: {tfidf_score * 100:.1f}%")
     add_body_line(f"2. Sentence Transformers Similarity: {transformer_score * 100:.1f}%")
     add_body_line(f"3. Skill Coverage Score (Main Score): {coverage_score * 100:.1f}%", bold=True)
-    add_body_line(f"Weighted Reference Index: {overall_score * 100:.1f}%")
 
     strong: List[str] = classification.get("strong", [])  # type: ignore[assignment]
     partial: List[str] = classification.get("partial", [])  # type: ignore[assignment]
@@ -1170,7 +1067,7 @@ def generate_pdf_report(
     add_heading("3. How to Improve Your CV")
     for sec_name, bullets in tips_sections.items():
         add_body_line(sec_name, bold=True)
-        for b in bullets[:3]:
+        for b in bullets:
             add_body_line(f"  - {b}")
 
     output = pdf.output(dest="S")
@@ -1182,7 +1079,6 @@ def generate_pdf_report(
 def render_pdf_download_button(
     cv_name: str,
     skills_data: Dict[str, object],
-    overall_score: float,
     tfidf_score: float,
     transformer_score: float,
     coverage_score: float,
@@ -1196,7 +1092,6 @@ def render_pdf_download_button(
         cv_name=cv_name,
         job_domain=str(skills_data.get("job_domain", "General / Multi-Domain")),
         cv_domain=str(skills_data.get("cv_domain", "General / Multi-Domain")),
-        overall_score=overall_score,
         tfidf_score=tfidf_score,
         transformer_score=transformer_score,
         coverage_score=coverage_score,
