@@ -10,7 +10,6 @@ from extractor import (
 from similarity import compare_job_and_cv
 from ui_components import (
     build_improvement_tips,
-    compute_overall_match_score,
     render_academic_comparison_and_charts,
     render_classification_results,
     render_core_metrics,
@@ -74,11 +73,6 @@ def _render_single_cv_analysis(
     tfidf_score = float(sim_scores["tfidf_similarity"])
     transformer_score = float(sim_scores["transformer_similarity"])
     coverage_score = float(classification["coverage_score"])  # type: ignore[arg-type]
-    overall_score = compute_overall_match_score(
-        tfidf_score=tfidf_score,
-        transformer_score=transformer_score,
-        coverage_score=coverage_score,
-    )
 
     strong_list: List[str] = classification.get("strong", [])  # type: ignore[assignment]
     partial_list: List[str] = classification.get("partial", [])  # type: ignore[assignment]
@@ -125,7 +119,6 @@ def _render_single_cv_analysis(
     render_pdf_download_button(
         cv_name=cv_name,
         skills_data=skills_data,
-        overall_score=overall_score,
         tfidf_score=tfidf_score,
         transformer_score=transformer_score,
         coverage_score=coverage_score,
